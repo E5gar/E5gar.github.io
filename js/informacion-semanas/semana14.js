@@ -335,5 +335,31 @@ cuadernoWeeksData[14] = {
       },
     },
   ],
-  right: [],
+  right: [
+    {
+      chip: 'Ejercicios de Laboratorio',
+    },
+    {
+      title: '1. Guía Práctica Semana 14',
+      subtitle: 'Contenedorización de una Aplicación Django con Docker y Docker Compose',
+      text: 'Se desarrolló el servicio product_service con la aplicación api, definiendo el modelo Product con nombre, precio, stock y categoría, junto con su serializer y ViewSet de Django REST Framework registrados en un router, verificando su funcionamiento con runserver. La configuración de la base de datos se preparó para cambiar de SQLite a PostgreSQL mediante variables de entorno. Luego se escribió un Dockerfile con multi-stage build, donde la etapa builder instala las dependencias a partir de requirements.txt con --no-cache-dir para aprovechar el cache de capas, y la etapa runtime parte de python:3.11-slim, copia solo lo necesario, crea un usuario no-root, expone el puerto 8000 y ejecuta la aplicación con gunicorn en lugar de runserver, acompañado de un .dockerignore que excluye venv, __pycache__ y .git. En docker-compose.yml se definieron los servicios web y db con PostgreSQL 15, cargando las credenciales desde un archivo .env y documentándolas en .env.example, con un volumen para los datos y una red interna, sin exponer el puerto de la base de datos al equipo anfitrión. Se implementó el endpoint /health/ que consulta la base de datos y responde 200 con JSON solo si esta responde, o 503 en caso contrario, y se configuró el HEALTHCHECK en el Dockerfile. Finalmente, se desplegó con docker compose up --build, se probó GET /api/products/ en Postman, se validó el escalado con docker compose up --scale web=2, se revisaron los registros con docker compose logs y el consumo de recursos con docker stats. Además, se desarrolló una aplicación web con página de inicio, calculadora de filamento, catálogo con filtros, detalle de producto, carrito de compras, tema oscuro y diseño responsive, junto con el panel administrativo de inventario.',
+      image: {
+        src: 'assets/images/Semana14/Semana14GuiaPractica.png',
+        alt: 'Aplicación web con servicio Django contenedorizado con Docker y Docker Compose',
+        side: 'right',
+        tilt: 3,
+      },
+    },
+    {
+      title: '2. Guía Práctica Grupal Semana 14',
+      subtitle: 'Ecosistema de Microservicios Auth y Catálogo con Django, Docker y Kubernetes',
+      text: 'Trabajo desarrollado en equipo de 2 integrantes, cada uno en su propia rama de Git, uniendo el trabajo en main mediante Pull Requests. Se refactorizó el código base para construir SecurityWanka, un ecosistema de 2 microservicios Django independientes, siendo auth-service para usuarios y emisión de tokens, y catalog-service para el catálogo de vulnerabilidades CVE. Cada servicio cuenta con su propia base de datos PostgreSQL, authdb y catalogdb, con migraciones propias, datos semilla y variables de entorno segregadas en el archivo .env.example, sin compartir código entre ambos. El auth-service genera un JWT con permisos por scope, y el catalog-service lo valida mediante un middleware que responde 401 cuando el token es inválido y 403 cuando no cuenta con el permiso, además de aplicar un límite de peticiones que responde 429. La comunicación entre servicios se realiza con un cliente basado en requests con timeout, reintentos con backoff y propagación de la cabecera X-Request-ID para el seguimiento de cada petición. Se escribieron los Dockerfile multi-stage y non-root con su .dockerignore, y un docker-compose.yml con bases separadas y healthcheck, verificando el tamaño de las imágenes y que los procesos no se ejecuten como root. En Kubernetes se crearon los manifests con ConfigMap y Secret por servicio, Deployment y Service tanto de las aplicaciones como de sus bases de datos, y un Ingress por host, desplegados en Minikube con el addon de Ingress y las imágenes cargadas al clúster. Cada servicio expone /health/ que verifica la base de datos y sus dependencias, usado por readinessProbe y livenessProbe junto a los recursos requests y limits, además de endpoints de métricas básicas. Se validó el rollout con maxSurge 1 y maxUnavailable 0, el escalado con kubectl scale --replicas=3 sin interrupción del servicio, la resiliencia en caída del auth-service, el error 503 al detener un servicio o su base de datos y el reinicio automático de los pods. Para el consumo se desarrolló un script cliente que se autentica, obtiene el token, consulta el catálogo y maneja los errores 401, 429 y 503 con reintentos, además de una aplicación web con inicio, login, panel de CVE, detalle de cada CVE y una página de estado que consulta el health de ambos servicios, mostrando la traza de la petición en el navegador. Finalmente, se elaboró el README.md con el diagrama de arquitectura, la matriz de comunicación, las capturas de cada evidencia y la reflexión técnica.',
+      image: {
+        src: 'assets/images/Semana14/Semana14GuiaPracticaGrupal.png',
+        alt: 'Aplicación web SecurityWanka con microservicios de autenticación y catálogo en Django',
+        side: 'left',
+        tilt: -3,
+      },
+    },
+  ],
 };
