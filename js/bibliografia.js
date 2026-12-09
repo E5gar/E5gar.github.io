@@ -411,6 +411,41 @@
       autor: 'Emanuele DelBono',
       url: 'https://www.syncfusion.com/succinctly-free-ebooks/aspnet-web-api-succinctly',
     },
+    {
+      semana: 14,
+      n: 1,
+      titulo: '.NET Microservices: Architecture for Containerized .NET Applications',
+      autor: 'Cesar de la Torre, Bill Wagner y Mike Rousos',
+      url: 'https://infobooks.org/pdfview/net-microservices-architecture-for-containerized-net-applications-cesar-de-la-torre-bill-wagner-and-mike-rousos-16260/',
+    },
+    {
+      semana: 14,
+      n: 2,
+      titulo: 'Domain-Driven Design Quickly',
+      autor: 'Abel Avram y Floyd Marinescu',
+      url: 'https://ebel-kliniken.com/fileadmin/user_upload/demo/dokument-2.pdf',
+    },
+    {
+      semana: 14,
+      n: 3,
+      titulo: 'Introduction to Docker',
+      autor: 'Bobby Iliev',
+      url: 'https://github.com/bobbyiliev/introduction-to-docker-ebook',
+    },
+    {
+      semana: 14,
+      n: 4,
+      titulo: 'Kubernetes for Full-Stack Developers',
+      autor: 'Jamon Camisso, Hanif Jetha y Katherine Juell',
+      url: 'https://infobooks.org/pdfview/kubernetes-for-full-stack-developers-jamon-camisso-hanif-jetha-and-katherine-juell-16257/',
+    },
+    {
+      semana: 14,
+      n: 5,
+      titulo: 'Site Reliability Engineering: How Google Runs Production Systems',
+      autor: 'Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy',
+      url: 'https://ebooks.karbust.me/Technology/Site%20Reliability%20Engineering%20-%20How%20Google%20Runs%20Production%20Systems%20-%20Betsy%20Beyer,%20Chris%20Jones,%20Jennifer%20Petoff,%20Niall%20Richard%20Murphy%20-%20O’Reilly%20Media%20(2016).pdf',
+    },
   ];
 
   const viewport = document.querySelector('#librosViewport');

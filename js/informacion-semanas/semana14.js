@@ -401,5 +401,39 @@ cuadernoWeeksData[14] = {
       title: '¿Cómo aprendió?',
       text: 'En la hora de teoría se explicaron los fundamentos de microservicios, comunicación y gestión de datos entre servicios, la contenedorización con Docker y Docker Compose, la orquestación básica con Kubernetes, la seguridad con JWT y el monitoreo y escalado. En la hora de práctica se desarrolló la guía práctica creando el servicio product_service con Django REST Framework, escribiendo el Dockerfile multi-stage con usuario no-root, el docker-compose.yml con la base de datos PostgreSQL y el endpoint /health/. Luego se desplegó con docker compose up --build, se probaron los endpoints en Postman, se validó el escalado con docker compose up --scale web=2 y se revisaron los logs y el consumo de recursos con docker stats. Lo aprendido se reforzó en la práctica grupal, donde en equipo de 2 integrantes cada uno trabajó en su propia rama de Git y se refactorizó el código base para construir los servicios de autenticación y catálogo, cada uno con su propia base de datos, Dockerfile y variables de entorno. Posteriormente se escribieron los manifests de Kubernetes y se desplegaron en Minikube con el Ingress, verificando con kubectl get el estado de los pods, services e ingress. Se validó el trabajo probando el escalado a 3 réplicas sin interrumpir las peticiones, la caída del auth-service y de una base de datos para provocar el error 503, el reinicio automático de los pods y el manejo de los errores 401, 403 y 429 con un script cliente. Finalmente, se unió el trabajo con Pull Requests y se documentó en un README.md con el diagrama de arquitectura, la matriz de comunicación, las capturas de cada evidencia y la reflexión técnica.',
     },
+    {
+      title: 'Bibliografía',
+      table: {
+        headers: ['N°', 'Título', 'Tipo'],
+        rows: [
+          [
+            '01',
+            '<a href="https://infobooks.org/pdfview/net-microservices-architecture-for-containerized-net-applications-cesar-de-la-torre-bill-wagner-and-mike-rousos-16260/" target="_blank">.NET Microservices: Architecture for Containerized .NET Applications</a> - Cesar de la Torre, Bill Wagner y Mike Rousos',
+            'Libro',
+          ],
+          [
+            '02',
+            '<a href="https://ebel-kliniken.com/fileadmin/user_upload/demo/dokument-2.pdf" target="_blank">Domain-Driven Design Quickly</a> - Abel Avram y Floyd Marinescu (2006)',
+            'Libro',
+          ],
+          [
+            '03',
+            '<a href="https://github.com/bobbyiliev/introduction-to-docker-ebook" target="_blank">Introduction to Docker</a> - Bobby Iliev',
+            'Libro',
+          ],
+          [
+            '04',
+            '<a href="https://infobooks.org/pdfview/kubernetes-for-full-stack-developers-jamon-camisso-hanif-jetha-and-katherine-juell-16257/" target="_blank">Kubernetes for Full-Stack Developers</a> - Jamon Camisso, Hanif Jetha y Katherine Juell (2020)',
+            'Libro',
+          ],
+          [
+            '05',
+            '<a href="https://ebooks.karbust.me/Technology/Site%20Reliability%20Engineering%20-%20How%20Google%20Runs%20Production%20Systems%20-%20Betsy%20Beyer,%20Chris%20Jones,%20Jennifer%20Petoff,%20Niall%20Richard%20Murphy%20-%20O’Reilly%20Media%20(2016).pdf" target="_blank">Site Reliability Engineering: How Google Runs Production Systems</a> - Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy (2016)',
+            'Libro',
+          ],
+        ],
+        caption: '',
+      },
+    },
   ],
 };
