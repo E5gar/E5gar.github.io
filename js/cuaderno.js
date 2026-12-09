@@ -320,18 +320,25 @@
   const nextBtn = document.querySelector('.week-next');
   if (!weekLabel || !weekDropdown || !prevBtn || !nextBtn) return;
 
-  for (let i = 1; i <= totalWeeks; i++) {
+  const excludedWeeks = [8, 16];
+  const availableWeeks = Array.from({ length: totalWeeks }, (_, idx) => idx + 1).filter(
+    (w) => !excludedWeeks.includes(w)
+  );
+  if (!availableWeeks.includes(currentWeek)) currentWeek = availableWeeks[0];
+
+  availableWeeks.forEach((week) => {
     const option = document.createElement('div');
     option.className = 'week-option';
-    option.textContent = 'Semana ' + String(i).padStart(2, '0');
-    option.dataset.week = i;
+    option.textContent = 'Semana ' + String(week).padStart(2, '0');
+    option.dataset.week = week;
     weekDropdown.appendChild(option);
-  }
+  });
 
   function renderWeek() {
+    const idx = availableWeeks.indexOf(currentWeek);
     weekLabel.textContent = 'Semana ' + String(currentWeek).padStart(2, '0');
-    prevBtn.disabled = currentWeek === 1;
-    nextBtn.disabled = currentWeek === totalWeeks;
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx === -1 || idx >= availableWeeks.length - 1;
     weekDropdown.querySelectorAll('.week-option').forEach((opt) => {
       opt.classList.toggle('selected', Number(opt.dataset.week) === currentWeek);
     });
@@ -339,12 +346,18 @@
   }
 
   prevBtn.addEventListener('click', () => {
-    if (currentWeek > 1) currentWeek -= 1;
-    renderWeek();
+    const idx = availableWeeks.indexOf(currentWeek);
+    if (idx > 0) {
+      currentWeek = availableWeeks[idx - 1];
+      renderWeek();
+    }
   });
   nextBtn.addEventListener('click', () => {
-    if (currentWeek < totalWeeks) currentWeek += 1;
-    renderWeek();
+    const idx = availableWeeks.indexOf(currentWeek);
+    if (idx !== -1 && idx < availableWeeks.length - 1) {
+      currentWeek = availableWeeks[idx + 1];
+      renderWeek();
+    }
   });
   weekLabel.addEventListener('click', (e) => {
     e.stopPropagation();
