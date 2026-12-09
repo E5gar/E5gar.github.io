@@ -361,5 +361,34 @@ cuadernoWeeksData[14] = {
         tilt: -3,
       },
     },
+    {
+      chip: 'Resultados',
+    },
+    {
+      title: '1. Guía Práctica Semana 14',
+      text: 'Enlace en <a href="https://github.com/E5gar/GuiaPracticaSemana14" target="_blank">GitHub</a>',
+      image: {
+        src: 'assets/images/Semana14/Semana14CalculadoraFilamento.png',
+        alt: 'Calculadora de filamento de la aplicación web con servicio Django contenedorizado',
+        side: 'right',
+        tilt: 4,
+      },
+      pdf: {
+        src: 'assets/files/Semana14/PRACTICA_SEMANA_14_GAGO_URIBE_EDGAR_ROBERT.pdf',
+      },
+    },
+    {
+      title: '2. Guía Práctica Grupal Semana 14',
+      text: 'Enlace en <a href="https://github.com/E5gar/GuiaPracticaGrupalSemana14" target="_blank">GitHub</a>',
+      image: {
+        src: 'assets/images/Semana14/Semana14SecurityWankaPanel.png',
+        alt: 'Panel de vulnerabilidades CVE de SecurityWanka con microservicios en Django',
+        side: 'left',
+        tilt: -4,
+      },
+      pdf: {
+        src: 'assets/files/Semana14/Guia_Practica_Grupal_Semana_14_GAGO_HUAMANLAZO.pdf',
+      },
+    },
   ],
 };
