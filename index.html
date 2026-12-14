@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/effects.css" />
+    <link rel="stylesheet" href="css/cuaderno.css" />
   </head>
 
   <body>
@@ -1125,6 +1126,45 @@
         </div>
       </section>
 
+      <section id="cuaderno" class="cuaderno section">
+        <div class="container section-title reveal">
+          <h2>Cuaderno de la Asignatura</h2>
+          <div class="title-shape">
+            <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <div class="container">
+          <div class="notebook reveal" data-delay="200">
+            <div class="notebook-page notebook-page-left" data-page="izquierda">
+              <div class="week-nav reveal" data-delay="150">
+                <button type="button" class="week-nav-btn week-prev" aria-label="Semana anterior">
+                  <i class="ri-arrow-left-s-line"></i>
+                </button>
+                <div class="week-selector">
+                  <button type="button" class="week-label" id="weekLabel">Semana 01</button>
+                  <div class="week-dropdown" id="weekDropdown"></div>
+                </div>
+                <button type="button" class="week-nav-btn week-next" aria-label="Semana siguiente">
+                  <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+              <div class="page-content" id="pageContentLeft"></div>
+            </div>
+            <div class="notebook-spine"></div>
+            <div class="notebook-page notebook-page-right" data-page="derecha">
+              <div class="page-content" id="pageContentRight"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="reflection" class="reflection section light-background">
         <div class="container section-title reveal">
           <h2>Reflexión Final</h2>
@@ -1470,6 +1510,33 @@
         </div>
       </div>
     </div>
+    <div id="cuadernoViewer" class="cuaderno-viewer">
+      <div class="cuaderno-viewer-image">
+        <img src="" alt="" />
+      </div>
+      <div class="cuaderno-viewer-pdf">
+        <button type="button" class="cuaderno-viewer-pdf-close" aria-label="Cerrar">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="cuaderno-viewer-pdf-bar">
+          <div class="cuaderno-viewer-pdf-heading">
+            <i class="ri-file-pdf-2-line"></i>
+            <span class="cuaderno-viewer-pdf-title"></span>
+          </div>
+          <div class="cuaderno-viewer-pdf-actions">
+            <a class="cuaderno-viewer-pdf-download" href="" download>
+              <i class="ri-download-2-line"></i> <span>Descargar</span>
+            </a>
+            <a class="cuaderno-viewer-pdf-newtab" href="" target="_blank" rel="noopener">
+              <i class="ri-external-link-line"></i> <span>Abrir en Pestaña</span>
+            </a>
+          </div>
+        </div>
+        <div class="cuaderno-viewer-pdf-body">
+          <iframe class="cuaderno-viewer-pdf-frame" src="" title=""></iframe>
+        </div>
+      </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
@@ -1483,6 +1550,13 @@
     <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.6.0/embla-carousel.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/embla-carousel-autoplay@8.6.0/embla-carousel-autoplay.umd.js"></script>
     <script src="js/bibliografia.js"></script>
+    <script>
+      for (let i = 1; i <= 16; i++) {
+        const n = String(i).padStart(2, '0');
+        document.write('<script src="js/informacion-semanas/semana' + n + '.js"><\/script>');
+      }
+    </script>
+    <script src="js/cuaderno.js"></script>
     <script src="js/effects.js"></script>
   </body>
 </html>
