@@ -3,6 +3,7 @@
 
   const body = document.body;
   const header = document.querySelector('#header');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function toggleScrolled() {
     window.scrollY > 60 ? header.classList.add('scrolled') : header.classList.remove('scrolled');
@@ -51,7 +52,11 @@
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   }
   window.addEventListener('load', toggleScrollTop);
@@ -100,7 +105,7 @@
     });
   });
   function closeLightbox() {
-    lightbox.classList.remove('active');
+    if (lightbox) lightbox.classList.remove('active');
   }
   if (lightboxClose) {
     lightboxClose.addEventListener('click', closeLightbox);
@@ -118,7 +123,10 @@
     }
   });
 
-  document.querySelectorAll('.isotope-layout, .portfolio').forEach(() => {});
+  if (typeof gsap !== 'undefined' && typeof Flip !== 'undefined') {
+    gsap.registerPlugin(Flip);
+  }
+
   const filterButtons = document.querySelectorAll('.portfolio-filters button');
   const portfolioItems = document.querySelectorAll('.portfolio-item');
   filterButtons.forEach((btn) => {
@@ -130,10 +138,37 @@
       btn.classList.add('filter-active');
       btn.setAttribute('aria-pressed', 'true');
       const filter = btn.dataset.filter;
-      portfolioItems.forEach((item) => {
-        const cats = item.dataset.category.split(' ');
-        item.classList.toggle('is-hidden', !(filter === '*' || cats.includes(filter)));
-      });
+      const applyFilter = () => {
+        portfolioItems.forEach((item) => {
+          const cats = item.dataset.category.split(' ');
+          item.classList.toggle('is-hidden', !(filter === '*' || cats.includes(filter)));
+        });
+      };
+
+      if (typeof gsap !== 'undefined' && typeof Flip !== 'undefined' && !reduceMotion) {
+        const state = Flip.getState(portfolioItems);
+        applyFilter();
+        Flip.from(state, {
+          duration: 0.55,
+          ease: 'power2.inOut',
+          scale: true,
+          stagger: 0.04,
+          absoluteOnLeave: true,
+          onEnter: (elements) =>
+            gsap.fromTo(
+              elements,
+              { opacity: 0, scale: 0.9 },
+              { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }
+            ),
+          onLeave: (elements) =>
+            gsap.to(elements, { opacity: 0, scale: 0.9, duration: 0.32 }),
+          onComplete: () => {
+            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+          },
+        });
+      } else {
+        applyFilter();
+      }
     });
   });
 
@@ -163,6 +198,7 @@
 (function () {
   const viewer = document.querySelector('#certViewer');
   if (!viewer) return;
+  const bodyEl = viewer.querySelector('.cert-viewer-body');
   const frame = viewer.querySelector('.cert-viewer-frame');
   const titleEl = viewer.querySelector('.cert-viewer-title');
   const downloadLink = viewer.querySelector('.cert-viewer-download');
@@ -170,6 +206,7 @@
   const closeBtn = viewer.querySelector('.cert-viewer-close');
 
   function openCert(src, title) {
+    if (bodyEl) bodyEl.classList.add('is-loading-pdf');
     frame.src = src;
     frame.title = title || 'Certificado';
     titleEl.textContent = title || 'Certificado';
@@ -179,8 +216,15 @@
   }
   function closeCert() {
     viewer.classList.remove('active');
+    if (bodyEl) bodyEl.classList.remove('is-loading-pdf');
     frame.src = '';
   }
+
+  frame.addEventListener('load', () => {
+    if (bodyEl && frame.getAttribute('src')) {
+      bodyEl.classList.remove('is-loading-pdf');
+    }
+  });
 
   document.querySelectorAll('.cert-badge').forEach((btn) => {
     btn.addEventListener('click', () => openCert(btn.dataset.cert, btn.dataset.title));

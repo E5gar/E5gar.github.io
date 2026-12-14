@@ -1,0 +1,657 @@
+@view-transition {
+  navigation: auto;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 10002;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-color), var(--heading-color));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-color), transparent 40%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scrollProgressGrow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scrollProgressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ambient-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--accent-color), transparent 72%) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    360px circle at var(--pointer-x, 50vw) var(--pointer-y, 30vh),
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--pointer-x, 50vw) var(--pointer-y, 30vh),
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    transparent 75%
+  );
+}
+
+section,
+.section {
+  position: relative;
+  background-color: transparent;
+}
+
+section > .container,
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.light-background {
+  background-color: color-mix(in srgb, #faf9fb, transparent 18%);
+}
+
+html[data-theme='dark'] .light-background {
+  background-color: color-mix(in srgb, #0d151f, transparent 18%);
+}
+
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+#hero {
+  position: relative;
+}
+
+.particles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particles-layer-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particles-layer canvas {
+  pointer-events: auto;
+}
+
+.header.scrolled {
+  padding: 10px 0;
+  background-color: transparent;
+}
+
+.header.scrolled .header-container {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--heading-color), transparent 88%);
+  box-shadow: 0 12px 35px -10px rgba(15, 41, 67, 0.16);
+}
+
+html[data-theme='dark'] .header.scrolled .header-container {
+  background: rgba(17, 26, 36, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 1200px) {
+  #navmenu > ul {
+    position: relative;
+  }
+
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-color), var(--heading-color));
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+}
+
+@media (max-width: 1199px) {
+  .nav-indicator {
+    display: none;
+  }
+}
+
+.scroll-top {
+  overflow: visible;
+}
+
+.scroll-top-ring {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-top-ring circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent-color), var(--heading-color) 35%);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.magnetic-target {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition:
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-primary,
+.btn-submit,
+.cert-badge,
+.week-label,
+.hero .chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-submit::after,
+.cert-badge::after,
+.week-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-submit:hover::after,
+.cert-badge:hover::after,
+.week-label:hover::after {
+  transform: translateX(125%);
+}
+
+.hero .chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  animation: chipSheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes chipSheen {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.section-title h2 {
+  background-size: 200% auto;
+  animation: gradientFlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes gradientFlow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--accent-color), transparent 87%),
+    transparent 68%
+  );
+}
+
+.spotlight-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    240px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--accent-color), transparent 22%),
+    transparent 68%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover .spotlight-glow {
+  opacity: 1;
+}
+
+.hero-orbit {
+  position: absolute;
+  inset: 0.75rem;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-orbit-1 {
+  border: 1.5px dashed color-mix(in srgb, var(--accent-color), transparent 55%);
+  animation: orbitSpin 28s linear infinite;
+}
+
+.hero-orbit-2 {
+  inset: -0.35rem;
+  border: 1px solid color-mix(in srgb, var(--heading-color), transparent 80%);
+  border-top-color: color-mix(in srgb, var(--accent-color), transparent 30%);
+  border-bottom-color: color-mix(in srgb, var(--accent-color), transparent 30%);
+  animation: orbitSpinReverse 20s linear infinite;
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.personal-info .info-item {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-left: 2px solid transparent;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.personal-info .info-item:hover {
+  transform: translateX(4px);
+  border-left-color: var(--accent-color);
+  background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
+}
+
+.skill-box {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.16);
+}
+
+.skill-box .icon {
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.35s ease;
+}
+
+.skill-box:hover .icon {
+  transform: scale(1.16) rotate(-6deg);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--accent-color), transparent 55%));
+}
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  transform: translateX(-100%);
+  animation: progressShimmer 2.8s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.timeline-progress-line {
+  position: absolute;
+  left: 20%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, var(--accent-color), var(--heading-color));
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 992px) {
+  .timeline-progress-line {
+    left: 1rem;
+  }
+}
+
+.timeline-dot {
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease;
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.timeline-item.is-lit .timeline-dot {
+  transform: translateX(-50%) scale(1.12);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-color), transparent 30%);
+}
+
+.timeline-item.is-lit .timeline-dot::after {
+  animation: dotPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dotPulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.cert-badge:hover .cert-badge-icon i {
+  animation: badgeSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badgeSpin {
+  from {
+    transform: rotate(-20deg) scale(0.9);
+  }
+  50% {
+    transform: rotate(15deg) scale(1.15);
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.reflection-steps::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-color), transparent 78%),
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), transparent 78%)
+  );
+  background-size: 200% 100%;
+  animation: stepFlowH 4s linear infinite;
+}
+
+@keyframes stepFlowH {
+  from {
+    background-position: 200% 0%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
+@media (max-width: 991px) {
+  .reflection-steps::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-color), transparent 78%),
+      var(--accent-color),
+      color-mix(in srgb, var(--accent-color), transparent 78%)
+    );
+    background-size: 100% 200%;
+    animation: stepFlowV 4s linear infinite;
+  }
+}
+
+@keyframes stepFlowV {
+  from {
+    background-position: 0% 200%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
+.reflection-steps .reflection-item::after {
+  animation: stepNodePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes stepNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-color), transparent 82%);
+  }
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+}
+
+.reflection-chips li {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.reflection-chips li:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 45%);
+  color: var(--accent-color);
+  background-color: color-mix(in srgb, var(--accent-color), transparent 92%);
+}
+
+.libro-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.libro-card:hover .libro-cover::after {
+  transform: translateX(130%);
+}
+
+.cert-viewer {
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    visibility 0.28s ease;
+}
+
+.cert-viewer.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cert-viewer-box {
+  transform: scale(0.94) translateY(10px);
+  opacity: 0;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.cert-viewer.active .cert-viewer-box {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.cert-viewer-body,
+.cuaderno-viewer-pdf-body {
+  position: relative;
+}
+
+.viewer-loader {
+  position: absolute;
+  inset: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--surface-color), transparent 8%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+
+.is-loading-pdf .viewer-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+.viewer-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--accent-color), transparent 78%);
+  border-top-color: var(--accent-color);
+  animation: viewerSpin 0.8s linear infinite;
+}
+
+@keyframes viewerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .hero .chip::after,
+  .section-title h2,
+  .hero-orbit,
+  .progress-bar::after,
+  .timeline-item.is-lit .timeline-dot::after,
+  .reflection-steps::before,
+  .reflection-steps .reflection-item::after,
+  .viewer-spinner {
+    animation: none !important;
+  }
+
+  .magnetic-target,
+  .nav-indicator,
+  .cert-viewer,
+  .cert-viewer-box,
+  .spotlight-glow,
+  .btn-primary::after,
+  .btn-submit::after,
+  .cert-badge::after,
+  .week-label::after,
+  .libro-cover::after {
+    transition: none !important;
+  }
+}
