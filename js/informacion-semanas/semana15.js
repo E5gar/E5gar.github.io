@@ -322,7 +322,7 @@ cuadernoWeeksData[15] = {
     },
     {
       title: '1. Proyecto Final de la Asignatura',
-      text: 'Enlace en <a href="https://github.com/E5gar/ProyectoFinalAsignaturaDAW" target="_blank">GitHub</a>',
+      text: 'Enlace en <a href="https://github.com/E5gar/ProyectoFinalAsignaturaDAW" target="_blank">GitHub</a> <br> Enlace desplegado en <a href="https://proyectofinalasignaturadaw.pages.dev" target="_blank">Cloudflare Pages</a> <br> Backend de microservicios en Render: <a href="https://todo-racing-gateway.onrender.com/salud/" target="_blank">Gateway</a>, <a href="https://todo-racing-usuarios.onrender.com/api/salud/" target="_blank">Usuarios</a>, <a href="https://todo-racing-inventario.onrender.com/api/salud/" target="_blank">Inventario</a> y <a href="https://todo-racing-ordenes.onrender.com/api/salud/" target="_blank">Órdenes</a>',
       image: {
         src: 'assets/images/Semana15/Semana15Orden.png',
         alt: 'Órden de servicio del sistema de Mecánica Automotriz Todo Racing',
