@@ -267,6 +267,18 @@ cuadernoWeeksData[15] = {
     {
       text: '<b>Enlace Directo a WhatsApp</b> <br> Una dirección con el formato https://wa.me/numero?text=mensaje abre una conversación con el mensaje ya escrito. El número debe incluir el código del país, por lo que a los celulares de Perú de 9 dígitos se les antepone 51, y el mensaje se codifica con encodeURIComponent. Con ello recepción envía al cliente el enlace de seguimiento con un clic, y como alternativa se copia con navigator.clipboard.writeText dentro de un try-catch.',
     },
+    {
+      subtitle: 'Procedimiento',
+    },
+    {
+      text: '1. Preparación del proyecto final <br> 2. Presentación del proyecto en clase <br> 3. Actualización del portafolio y del cuaderno de la asignatura',
+      image: {
+        src: 'assets/images/Semana15/Semana15Proyectos.png',
+        alt: 'Lista de proyectos finales de la asignatura',
+        side: 'right',
+        tilt: -6,
+      },
+    },
   ],
   right: [],
 };
