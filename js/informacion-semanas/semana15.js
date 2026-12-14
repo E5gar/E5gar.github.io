@@ -40,7 +40,10 @@ cuadernoWeeksData[15] = {
       table: {
         headers: ['Rol', 'Alcance'],
         rows: [
-          ['Administrador', 'Todas las acciones, indicadores, catálogos, reversiones y corrección de placa'],
+          [
+            'Administrador',
+            'Todas las acciones, indicadores, catálogos, reversiones y corrección de placa',
+          ],
           [
             'Recepción',
             'Crea órdenes, asigna mecánico y bahía, envía el presupuesto, entrega y anula',
@@ -182,8 +185,14 @@ cuadernoWeeksData[15] = {
             'una_orden_en_bahia_a_la_vez',
             'Una bahía solo atiende una orden en reparación o control de calidad',
           ],
-          ['CheckConstraint de precios', 'Precios, descuentos y costo de revisión no pueden ser negativos'],
-          ['CheckConstraint de cantidades', 'Las cantidades de repuestos y movimientos son al menos 1'],
+          [
+            'CheckConstraint de precios',
+            'Precios, descuentos y costo de revisión no pueden ser negativos',
+          ],
+          [
+            'CheckConstraint de cantidades',
+            'Las cantidades de repuestos y movimientos son al menos 1',
+          ],
         ],
         caption: 'Restricciones definidas en los modelos',
       },
@@ -220,7 +229,10 @@ cuadernoWeeksData[15] = {
           ['test_flujo.py', 'Aprobación, reserva, compensación, anulación, merma y permisos'],
           ['test_restricciones.py', 'Restricciones únicas de la base de datos'],
           ['test_stock.py', 'Reserva de todo o nada, devolución y merma en inventario'],
-          ['test_login.py y test_interno.py', 'Inicio de sesión, roles y verificación entre servicios'],
+          [
+            'test_login.py y test_interno.py',
+            'Inicio de sesión, roles y verificación entre servicios',
+          ],
           ['test_swagger.py', 'Esquema OpenAPI público sin rutas internas'],
         ],
         caption: 'Pruebas automatizadas del proyecto',
@@ -280,5 +292,30 @@ cuadernoWeeksData[15] = {
       },
     },
   ],
-  right: [],
+  right: [
+    {
+      chip: 'Ejercicios de Laboratorio',
+    },
+    {
+      title: '1. Proyecto Final de la Asignatura',
+      subtitle:
+        'Sistema de Órdenes de Servicio para Mecánica Automotriz Todo Racing con Microservicios Django y React',
+      text: 'Se desarrolló un sistema web para llevar las órdenes de servicio del taller Mecánica Automotriz Todo Racing de El Tambo, Huancayo, donde recepción registra el vehículo por placa, el mecánico diagnostica y arma el presupuesto, el cliente lo aprueba desde un enlace en su celular y la orden avanza hasta la entrega. El backend se dividió en 3 microservicios Django REST Framework independientes, siendo usuarios para la autenticación por token y los roles, inventario para el catálogo de repuestos y los movimientos de stock, y ordenes para vehículos, clientes, mecánicos, bahías, servicios, seguimiento, indicadores y alertas. Cada uno cuenta con su propia base de datos PostgreSQL 16, Dockerfile y variables de entorno, y se orquestan con Docker Compose detrás de un API Gateway en Nginx que expone una única entrada /api/ y bloquea con 403 las rutas internas. La comunicación entre servicios se realiza con peticiones HTTP protegidas por la cabecera X-Clave-Interna, mientras que ordenes e inventario validan los tokens consultando al servicio de usuarios. Las órdenes siguen una máquina de estados con 12 estados, desde Recibido hasta Entregado, con línea de tiempo, semáforo de atraso y control de versión para evitar que 2 personas se pisen al editar. Se implementó la recepción con checklist, kilometraje y combustible, el presupuesto con repuestos y mano de obra con el IGV desglosado calculado con Decimal, la asignación de mecánico y bahía con una sola orden en reparación por bahía, y la reserva de stock de todo o nada con compensación en caso de fallos, junto con la devolución de sobrantes, el registro de mermas, la anulación con devolución de stock y la reversión de estados para el administrador. El cliente aprueba o rechaza cada ítem desde un enlace público con token aleatorio, validándose con los últimos 4 dígitos de su celular y con bloqueo tras 5 intentos fallidos. Además, se desarrollaron el historial de visitas por placa, la corrección de placas con auditoría, los indicadores de tiempo total, detenido y efectivo por bahía, las alertas de stock bajo, presupuestos sin respuesta y autos listos sin recoger, y la administración de catálogos con borrado lógico. Los errores tienen un formato uniforme con codigo, mensaje y detalle, y cada servicio publica su documentación con Swagger UI y su esquema OpenAPI. Se escribieron pruebas automatizadas con mocks para cálculos, errores, flujos entre servicios, restricciones de base de datos, stock, inicio de sesión y Swagger, y los comandos cargar_demo crean usuarios y 6 órdenes en estados distintos para demostrar el flujo completo.',
+      image: {
+        src: 'assets/images/Semana15/Semana15Proyecto.png',
+        alt: 'Sistema de órdenes de servicio para Mecánica Automotriz Todo Racing con microservicios Django y React',
+        side: 'right',
+        tilt: 3,
+      },
+    },
+    {
+      text: 'El frontend se desarrolló con React, Vite, Tailwind CSS 4 y shadcn/ui, con inicio de sesión, lista y tablero de órdenes con búsqueda, formulario de recepción, detalle de la orden, constancia imprimible, historial del vehículo, alertas, indicadores con gráfico de barras, catálogos, tema claro y oscuro, animaciones que respetan la preferencia de movimiento reducido, diseño responsive y un modo de datos simulados para mostrar la interfaz sin el backend.',
+      image: {
+        src: 'assets/images/Semana15/Semana15Proyecto2.png',
+        alt: 'Sistema de órdenes de servicio para Mecánica Automotriz Todo Racing con microservicios Django y React',
+        side: 'left',
+        tilt: -3,
+      },
+    },
+  ],
 };
