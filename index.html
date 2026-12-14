@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/effects.css" />
+    <link rel="stylesheet" href="css/cuaderno.css" />
   </head>
 
   <body>
@@ -100,7 +101,9 @@
             ><i class="ri-linkedin-fill"></i
           ></a>
         </div>
-        <button
+      </div>
+    </header>
+    <button
           type="button"
           id="themeToggle"
           class="theme-toggle"
@@ -111,8 +114,6 @@
           <i class="ri-moon-line theme-toggle-icon theme-toggle-icon-dark"></i>
           <i class="ri-sun-line theme-toggle-icon theme-toggle-icon-light"></i>
         </button>
-      </div>
-    </header>
 
     <main class="main">
       <section id="hero" class="hero section">
@@ -1125,6 +1126,45 @@
         </div>
       </section>
 
+      <section id="cuaderno" class="cuaderno section">
+        <div class="container section-title reveal">
+          <h2>Cuaderno de la Asignatura</h2>
+          <div class="title-shape">
+            <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <div class="container">
+          <div class="notebook reveal" data-delay="200">
+            <div class="notebook-page notebook-page-left" data-page="izquierda">
+              <div class="week-nav reveal" data-delay="150">
+                <button type="button" class="week-nav-btn week-prev" aria-label="Semana anterior">
+                  <i class="ri-arrow-left-s-line"></i>
+                </button>
+                <div class="week-selector">
+                  <button type="button" class="week-label" id="weekLabel">Semana 01</button>
+                  <div class="week-dropdown" id="weekDropdown"></div>
+                </div>
+                <button type="button" class="week-nav-btn week-next" aria-label="Semana siguiente">
+                  <i class="ri-arrow-right-s-line"></i>
+                </button>
+              </div>
+              <div class="page-content" id="pageContentLeft"></div>
+            </div>
+            <div class="notebook-spine"></div>
+            <div class="notebook-page notebook-page-right" data-page="derecha">
+              <div class="page-content" id="pageContentRight"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="reflection" class="reflection section light-background">
         <div class="container section-title reveal">
           <h2>Reflexión Final</h2>
@@ -1156,14 +1196,16 @@
                 <p class="reflection-text">
                   Durante la asignatura aprendí cómo funciona la web desde la base. Comprendí la
                   diferencia entre tecnologías nativas y tecnologías web, cómo viaja la información
-                  por Internet mediante los protocolos TCP e IP, así como la importancia de
-                  estándares como HTTP, HTML, CSS y JavaScript. Asimismo, entendí el rol del
-                  desarrollador Front-end, Back-end y Full-Stack, y aprendí a usar Git y GitHub para
-                  el trabajo colaborativo teniendo también trazabilidad del código.
+                  por Internet mediante los protocolos TCP e IP, el rol del DNS, el dominio y el
+                  hosting, así como la importancia de estándares como HTTP, HTML, CSS y JavaScript.
+                  Asimismo, entendí el rol del desarrollador Front-end, Back-end y Full-Stack, y
+                  aprendí a usar Git y GitHub para el trabajo colaborativo teniendo trazabilidad del
+                  código.
                 </p>
                 <ul class="reflection-chips">
                   <li>TCP e IP</li>
                   <li>HTTP</li>
+                  <li>DNS</li>
                   <li>HTML</li>
                   <li>CSS</li>
                   <li>JavaScript</li>
@@ -1184,7 +1226,8 @@
                   lograr diseños responsivos. Luego conocí dos enfoques de trabajo con librerías, el
                   de componentes ya creados con Bootstrap y el de utilidades atómicas con Tailwind
                   CSS. Asimismo, reforcé conceptos de accesibilidad y SEO, validándolos con Google
-                  Lighthouse y WAVE.
+                  Lighthouse y WAVE, y practiqué la elicitación de requerimientos funcionales y no
+                  funcionales.
                 </p>
                 <ul class="reflection-chips">
                   <li>HTML5</li>
@@ -1195,21 +1238,24 @@
                   <li>Tailwind CSS</li>
                   <li>Accesibilidad</li>
                   <li>SEO</li>
+                  <li>Requerimientos</li>
                 </ul>
               </article>
               <article class="reflection-item reveal" data-delay="300">
                 <span class="reflection-num" data-num="03" aria-hidden="true"></span>
                 <span class="reflection-tag"
-                  ><i class="ri-code-s-slash-line"></i> Programación</span
+                  ><i class="ri-code-s-slash-line"></i> Programación Frontend</span
                 >
                 <p class="reflection-text">
-                  En programación, comprendí cómo funciona JavaScript con las variables de ámbito de
-                  bloque, funciones flecha, closures y manipulación del DOM, además de las ventajas
-                  del tipado estático de TypeScript y el uso de la API Canvas para animaciones.
-                  Finalmente, aprendí sobre React, entendiendo las Aplicaciones de Página Única, el
-                  Client Side Rendering, desarrollo basado en componentes con JSX, props y children,
-                  el renderizado condicional e iterativo, así como el enrutamiento con React Router
-                  y el consumo de APIs con async/await y Axios.
+                  En programación frontend, comprendí cómo funciona JavaScript con las variables de
+                  ámbito de bloque, funciones flecha, closures y manipulación del DOM, además de las
+                  ventajas del tipado estático de TypeScript y el uso de la API Canvas para
+                  animaciones. Luego aprendí React, entendiendo las Aplicaciones de Página Única, el
+                  desarrollo basado en componentes con JSX, props y children, renderizado
+                  condicional e iterativo, enrutamiento con React Router y el consumo de APIs con
+                  async/await y Axios. Finalmente, profundicé en los hooks useState, useEffect,
+                  useContext, useRef, useReducer, useMemo y useCallback, así como en los hooks
+                  personalizados.
                 </p>
                 <ul class="reflection-chips">
                   <li>JavaScript</li>
@@ -1217,9 +1263,90 @@
                   <li>API Canvas</li>
                   <li>React</li>
                   <li>JSX</li>
+                  <li>Hooks</li>
+                  <li>Context API</li>
                   <li>React Router</li>
                   <li>async/await</li>
                   <li>Axios</li>
+                </ul>
+              </article>
+              <article class="reflection-item reveal" data-delay="100">
+                <span class="reflection-num" data-num="04" aria-hidden="true"></span>
+                <span class="reflection-tag"
+                  ><i class="ri-server-line"></i> Backend con PHP, JSP y Python</span
+                >
+                <p class="reflection-text">
+                  En el desarrollo backend aprendí la arquitectura cliente-servidor y en capas con
+                  el patrón MVC, el ciclo de petición y respuesta, los códigos de estado y la
+                  diferencia entre un servidor web como Apache y un contenedor de servlets como
+                  Tomcat. Trabajé con PHP y JSP validando datos, manejando sesiones y previniendo
+                  XSS. Asimismo, aprendí Python, desde su sintaxis, tipos de datos y estructuras de
+                  control hasta la programación orientada a objetos con herencia múltiple,
+                  polimorfismo, excepciones y módulos, y construí una API RESTful con Node.js,
+                  Express y MySQL.
+                </p>
+                <ul class="reflection-chips">
+                  <li>Cliente-Servidor</li>
+                  <li>MVC</li>
+                  <li>Apache</li>
+                  <li>Tomcat</li>
+                  <li>PHP</li>
+                  <li>JSP</li>
+                  <li>Python</li>
+                  <li>POO</li>
+                  <li>Node.js y Express</li>
+                </ul>
+              </article>
+              <article class="reflection-item reveal" data-delay="200">
+                <span class="reflection-num" data-num="05" aria-hidden="true"></span>
+                <span class="reflection-tag"
+                  ><i class="ri-database-2-line"></i> Aplicaciones con Django</span
+                >
+                <p class="reflection-text">
+                  Con Django comprendí el patrón MTV, la gestión de URLs, las vistas basadas en
+                  funciones y en clases, las plantillas con herencia y el ORM con sus modelos,
+                  relaciones, migraciones y QuerySets. Aprendí a gestionar formularios con Form y
+                  ModelForm, validando y sanitizando los datos en distintos niveles, a personalizar
+                  el panel de administración y a crear middlewares propios para auditoría. Además,
+                  entendí el manejo de sesiones, la autenticación y autorización por roles, y las
+                  defensas frente a ataques como CSRF y XSS.
+                </p>
+                <ul class="reflection-chips">
+                  <li>Django</li>
+                  <li>MTV</li>
+                  <li>ORM</li>
+                  <li>Plantillas</li>
+                  <li>Formularios</li>
+                  <li>Django Admin</li>
+                  <li>Middleware</li>
+                  <li>Sesiones</li>
+                  <li>CSRF y XSS</li>
+                </ul>
+              </article>
+              <article class="reflection-item reveal" data-delay="300">
+                <span class="reflection-num" data-num="06" aria-hidden="true"></span>
+                <span class="reflection-tag"
+                  ><i class="ri-stack-line"></i> APIs REST y Microservicios</span
+                >
+                <p class="reflection-text">
+                  En APIs aprendí los principios de REST y HATEOAS, y con Django REST Framework el
+                  uso de serializadores, ViewSets, routers, filtrado, paginación, límites de uso,
+                  CORS y documentación con OpenAPI. Luego comprendí la arquitectura de
+                  microservicios con una base de datos por servicio, su comunicación con timeout y
+                  reintentos, la contenedorización con Docker y Docker Compose, la orquestación
+                  básica con Kubernetes, la seguridad con JWT y la observabilidad. Todo ello se
+                  incorporó en el proyecto final con un sistema de órdenes de servicio con microservicios
+                  Django y React.
+                </p>
+                <ul class="reflection-chips">
+                  <li>REST</li>
+                  <li>Django REST Framework</li>
+                  <li>Swagger</li>
+                  <li>Microservicios</li>
+                  <li>Docker</li>
+                  <li>Kubernetes</li>
+                  <li>JWT</li>
+                  <li>Observabilidad</li>
                 </ul>
               </article>
             </div>
@@ -1238,17 +1365,19 @@
                   ><i class="ri-calendar-check-line"></i> Trabajo Semanal</span
                 >
                 <p class="reflection-text">
-                  El aprendizaje se ha ido desarrollando en cada semana. En la hora de teoría se
-                  explicaron los fundamentos y definiciones del tema. En la hora de práctica se
-                  aplicaron dichos conceptos con ejercicios y luego se reforzaron con las prácticas
-                  de laboratorio y prácticas calificadas. En cada semana se ha ido actualizando el
-                  cuaderno de la asignatura.
+                  El aprendizaje se desarrolló semana a semana. En la hora de teoría se explicaron
+                  los fundamentos y definiciones del tema, y en la hora de práctica se aplicaron con
+                  ejercicios que luego se reforzaron con las guías prácticas, las prácticas
+                  calificadas y la evaluación parcial. En cada semana se actualizó el cuaderno de la
+                  asignatura con definiciones, ejercicios, resultados y reflexión, lo que permitió
+                  ordenar y consolidar lo aprendido.
                 </p>
                 <ul class="reflection-chips">
                   <li>Teoría</li>
                   <li>Práctica</li>
                   <li>Laboratorio</li>
                   <li>Prácticas calificadas</li>
+                  <li>Evaluación parcial</li>
                   <li>Cuaderno</li>
                 </ul>
               </article>
@@ -1256,33 +1385,42 @@
                 <span class="reflection-num" data-num="02" aria-hidden="true"></span>
                 <span class="reflection-tag"><i class="ri-team-line"></i> Trabajo en equipo</span>
                 <p class="reflection-text">
-                  Las prácticas calificadas grupales también han sido fundamentales, pues se trabajó
-                  con ramas de GitHub por integrante, lo que permitió practicar el cómo los
-                  desarrolladores trabajan en la vida real teniendo una mejor trazabilidad del
-                  aporte de cada uno. Asimismo, se publicaron los proyectos en GitHub Pages para
-                  verlos en funcionamiento.
+                  Las prácticas grupales también han sido fundamentales, pues se trabajó con ramas
+                  de GitHub por integrante y se unió el trabajo en main mediante Pull Requests, con
+                  revisión cruzada, lo que permitió practicar cómo los desarrolladores trabajan en
+                  la vida real teniendo una mejor trazabilidad del aporte de cada uno. Asimismo, se
+                  documentó cada proyecto en un README.md y los proyectos frontend se publicaron en
+                  GitHub Pages para verlos en funcionamiento.
                 </p>
                 <ul class="reflection-chips">
                   <li>Ramas de GitHub</li>
+                  <li>Pull Requests</li>
                   <li>Trazabilidad</li>
+                  <li>README</li>
                   <li>GitHub Pages</li>
                 </ul>
               </article>
               <article class="reflection-item reveal" data-delay="300">
                 <span class="reflection-num" data-num="03" aria-hidden="true"></span>
-                <span class="reflection-tag"><i class="ri-shield-check-line"></i> Portafolio</span>
+                <span class="reflection-tag"
+                  ><i class="ri-shield-check-line"></i> Validación y Proyecto Final</span
+                >
                 <p class="reflection-text">
-                  También se validó la calidad mediante las herramientas de Google Lighthouse y WAVE
-                  para rendimiento, accesibilidad y SEO, DevTools del navegador para visualizar
-                  peticiones de red, así como React DevTools para revisar el estado de los
-                  componentes. Finalmente, la construcción de este portafolio permitió consolidar lo
-                  aprendido semana a semana aplicando los conceptos de la asignatura.
+                  La calidad se validó con Google Lighthouse y WAVE para rendimiento, accesibilidad
+                  y SEO, DevTools y React DevTools para revisar peticiones de red y estado de los
+                  componentes, Postman, curl y Swagger UI para probar las APIs, además de pruebas
+                  automatizadas con mocks y revisión de logs. Finalmente, la asignatura culminó con
+                  la presentación del proyecto final, donde se integró lo aprendido semana a semana,
+                  y con la construcción de este portafolio.
                 </p>
                 <ul class="reflection-chips">
                   <li>Google Lighthouse</li>
                   <li>WAVE</li>
                   <li>DevTools</li>
-                  <li>React DevTools</li>
+                  <li>Postman</li>
+                  <li>Swagger UI</li>
+                  <li>Pruebas con mocks</li>
+                  <li>Proyecto final</li>
                   <li>Portafolio</li>
                 </ul>
               </article>
@@ -1470,6 +1608,33 @@
         </div>
       </div>
     </div>
+    <div id="cuadernoViewer" class="cuaderno-viewer">
+      <div class="cuaderno-viewer-image">
+        <img src="" alt="" />
+      </div>
+      <div class="cuaderno-viewer-pdf">
+        <button type="button" class="cuaderno-viewer-pdf-close" aria-label="Cerrar">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="cuaderno-viewer-pdf-bar">
+          <div class="cuaderno-viewer-pdf-heading">
+            <i class="ri-file-pdf-2-line"></i>
+            <span class="cuaderno-viewer-pdf-title"></span>
+          </div>
+          <div class="cuaderno-viewer-pdf-actions">
+            <a class="cuaderno-viewer-pdf-download" href="" download>
+              <i class="ri-download-2-line"></i> <span>Descargar</span>
+            </a>
+            <a class="cuaderno-viewer-pdf-newtab" href="" target="_blank" rel="noopener">
+              <i class="ri-external-link-line"></i> <span>Abrir en Pestaña</span>
+            </a>
+          </div>
+        </div>
+        <div class="cuaderno-viewer-pdf-body">
+          <iframe class="cuaderno-viewer-pdf-frame" src="" title=""></iframe>
+        </div>
+      </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
@@ -1483,6 +1648,13 @@
     <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.6.0/embla-carousel.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/embla-carousel-autoplay@8.6.0/embla-carousel-autoplay.umd.js"></script>
     <script src="js/bibliografia.js"></script>
+    <script>
+      for (let i = 1; i <= 16; i++) {
+        const n = String(i).padStart(2, '0');
+        document.write('<script src="js/informacion-semanas/semana' + n + '.js"><\/script>');
+      }
+    </script>
+    <script src="js/cuaderno.js"></script>
     <script src="js/effects.js"></script>
   </body>
 </html>

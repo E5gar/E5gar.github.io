@@ -1,4 +1,5 @@
-:root {
+html:not([data-theme='dark']) .cuaderno,
+html:not([data-theme='dark']) .cuaderno-viewer {
   --heading-color: #1b3a5c;
 }
 
