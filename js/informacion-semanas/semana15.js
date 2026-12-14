@@ -317,5 +317,21 @@ cuadernoWeeksData[15] = {
         tilt: -3,
       },
     },
+    {
+      chip: 'Resultados',
+    },
+    {
+      title: '1. Proyecto Final de la Asignatura',
+      text: 'Enlace en <a href="https://github.com/E5gar/ProyectoFinalAsignaturaDAW" target="_blank">GitHub</a>',
+      image: {
+        src: 'assets/images/Semana15/Semana15Orden.png',
+        alt: 'Órden de servicio del sistema de Mecánica Automotriz Todo Racing',
+        side: 'left',
+        tilt: -4,
+      },
+      pdf: {
+        src: 'assets/files/Semana15/Caso 18 - Sistema de Órdenes de Servicio, Diagnóstico y Seguimiento para Talleres Mecánicos - Gago Uribe y Huamanlazo Pariona.pdf',
+      },
+    },
   ],
 };
