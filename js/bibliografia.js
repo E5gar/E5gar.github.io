@@ -446,6 +446,43 @@
       autor: 'Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy',
       url: 'https://ebooks.karbust.me/Technology/Site%20Reliability%20Engineering%20-%20How%20Google%20Runs%20Production%20Systems%20-%20Betsy%20Beyer,%20Chris%20Jones,%20Jennifer%20Petoff,%20Niall%20Richard%20Murphy%20-%20O’Reilly%20Media%20(2016).pdf',
     },
+    {
+      semana: 15,
+      n: 1,
+      titulo: 'Building Secure and Reliable Systems',
+      autor:
+        'Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea y Adam Stubblefield',
+      url: 'https://google.github.io/building-secure-and-reliable-systems/raw/pr01.html',
+    },
+    {
+      semana: 15,
+      n: 2,
+      titulo: 'Use The Index, Luke: A Guide to Database Performance',
+      autor: 'Markus Winand',
+      url: 'https://use-the-index-luke.com/',
+    },
+    {
+      semana: 15,
+      n: 3,
+      titulo: 'Database Design (2nd Edition)',
+      autor: 'Adrienne Watt y Nelson Eng',
+      url: 'https://opentextbc.ca/dbdesign01/',
+    },
+    {
+      semana: 15,
+      n: 4,
+      titulo: 'Domain-Driven Design Reference: Definitions and Pattern Summaries',
+      autor: 'Eric Evans',
+      url: 'https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf',
+    },
+    {
+      semana: 15,
+      n: 5,
+      titulo:
+        'The Architecture of Open Source Applications, Volume II: Structure, Scale, and a Few More Fearless Hacks',
+      autor: 'Amy Brown y Greg Wilson',
+      url: 'https://aosabook.org/en/index.html',
+    },
   ];
 
   const viewport = document.querySelector('#librosViewport');

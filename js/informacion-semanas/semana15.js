@@ -344,5 +344,39 @@ cuadernoWeeksData[15] = {
       title: '¿Cómo aprendió?',
       text: 'En esta semana no hubo clases teóricas, sino la presentación del proyecto final de la asignatura. Para ello se partió de un caso real del taller Mecánica Automotriz Todo Racing, y se aplicaron los contenidos de las semanas anteriores, como React con hooks, Django con DRF, autenticación por token, Docker Compose y microservicios. El proyecto ha sido contruído por partes, primero los 3 servicios con sus bases de datos y el gateway, luego las reglas del negocio y finalmente las pantallas en React. Se resolvieron los problemas que fueron apareciendo como evitar 2 órdenes abiertas para un mismo vehículo o reservar el stock sin descontar a medias, apoyándose en las restricciones de la base de datos y en las pruebas automatizadas. Se verificó el funcionamiento ejecutando los tests de cada servicio, probando los endpoints desde Swagger UI y recorriendo el flujo completo con los datos que carga el comando cargar_demo. Antes de exponer se ensayó la demostración y se documentó el proyecto con la arquitectura, roles, API e instrucciones para levantarlo.',
     },
+    {
+      title: 'Bibliografía',
+      table: {
+        headers: ['N°', 'Título', 'Tipo'],
+        rows: [
+          [
+            '01',
+            '<a href="https://google.github.io/building-secure-and-reliable-systems/raw/pr01.html" target="_blank">Building Secure and Reliable Systems</a> - Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea y Adam Stubblefield (2020)',
+            'Libro',
+          ],
+          [
+            '02',
+            '<a href="https://use-the-index-luke.com/" target="_blank">Use The Index, Luke: A Guide to Database Performance</a> - Markus Winand',
+            'Libro',
+          ],
+          [
+            '03',
+            '<a href="https://opentextbc.ca/dbdesign01/" target="_blank">Database Design (2nd Edition)</a> - Adrienne Watt y Nelson Eng (2014)',
+            'Libro',
+          ],
+          [
+            '04',
+            '<a href="https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf" target="_blank">Domain-Driven Design Reference: Definitions and Pattern Summaries</a> - Eric Evans (2015)',
+            'Manual',
+          ],
+          [
+            '05',
+            '<a href="https://aosabook.org/en/index.html" target="_blank">The Architecture of Open Source Applications, Volume II: Structure, Scale, and a Few More Fearless Hacks</a> - Amy Brown y Greg Wilson (2012)',
+            'Libro',
+          ],
+        ],
+        caption: '',
+      },
+    },
   ],
 };
